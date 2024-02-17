@@ -171,5 +171,19 @@ case 'end':
 
 ## Example Usage:
 ```
-Interpreter interpreter = new Interpreter();
+import { Interpreter } from './modules/Interpreter.js';
+import { buildAst } from './modules/ASTBuilder.js';
+
+function handleEvents(event) {
+    if (event.command === 'consoleLog') {
+        console.log(event.argument);
+    }
+}
+
+const code = 'console.log("hello world")';
+const parsedCode = buildAst(code).code;
+
+const interpreter = new Interpreter(parsedCode, handleEvents);
+
+interpreter.interpretAllInstructions();
 ```
