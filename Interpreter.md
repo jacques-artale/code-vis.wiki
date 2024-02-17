@@ -102,15 +102,17 @@ interpretForStatement(node) {
 }
 ```
 
-### Return
-
 ## Environments
-
-
-## The Environment Stack
-As many of the statements and expressions in the AST can be nested, the interpreter works recursively to execute them. With the state management described above we create a new `environment` for each statement/expression. When we then encounter new statements/expressions within statements/expressions (such as a nested `for loop`) we interpret them recursively which may create more environments. The nature of recursive calls will allow information to be stored within each call but in our case, we want to choose ourselves when to interpret the next instruction and when to wait. Rather than implementing intervals and wait timers we keep track of the `environment stack`.
-
-When we want a new environment, we create it, and push it onto the `environment stack`. When we want to execute the next instruction, we take the top environment from the stack and interpret the node for it. When we are done executing all instructions in the node, we pop the environment from the stack.
+The environments keep track of information about the current scopes, such as the variables and their values, any instruction that needs to be executed, and any return values we have from already executed instructions. The environments also form a hierarchy through a reference to the `parentEnvironment`. This is used as a scope always has access to the parent scopes variables.
+```
+var a = 10;
+{
+    // a can be accessed here
+    {
+        // a can also be accessed here
+    }
+}
+```
 
 ### createEnvironment()
 #### Parameters:
@@ -136,6 +138,35 @@ When we want a new environment, we create it, and push it onto the `environment 
         "instructionPointer": "The current position within the instructions array"
     }
 }
+```
+
+## The Environment Stack
+As many of the statements and expressions in the AST can be nested, the interpreter works recursively to execute them. With the state management described above we create a new `environment` for each statement/expression. When we then encounter new statements/expressions within statements/expressions (such as a nested `for loop`) we interpret them recursively and may create more environments. The nature of standard recursive calls will allow information to be stored within each call but in our case, we want to choose ourselves when to interpret the next instruction and when to wait. Rather than implementing intervals and waiting for timers, we keep track of the `environment stack` and store any necessary information within each environment to know where we are.
+
+When we want a new environment, we create it, and push it onto the `environment stack`. When we want to execute the next instruction, we take the top environment from the stack and interpret the node for it. When we are done executing all instructions in the node, we pop the environment from the stack.
+
+### Return Values
+When we need the result of an expression we first need to interpret the expression. Using the same example with the `for loop`, we rely on the result of the test to determine whether to interpret the body (`block statement`) or to end the loop (remove the `environment`). We can't expect a value directly to be returned from the interpretation of the test as we don't know when, during the interpretation, the result will be available. Instead, we assume that the result will be available the next time we interpret the current node (this environment). Any result will be passed between interpretation methods using the `returnValues` in the previous `environment` in the `environment stack`.
+
+> [!IMPORTANT]
+The return value being pushed to `returnValues` should include a property `value`.
+
+Example of return value:
+```
+// interpret binary expression
+...
+case 'end':
+    const right = environment.returnValues.pop();
+    const left = environment.returnValues.pop();
+    const rightResult = right.value;
+    const leftResult = left.value;
+    const operator = node.operator;
+
+    this.removeCurrentEnvironment(); // Removes the binary expression environment to expose the previous environment
+
+    const result = this.evaluateBinaryExpression(leftResult, rightResult, operator);
+    this.getCurrentEnvironment().returnValues.push({ value: result });
+    break;
 ```
 
 ## Example Usage:
