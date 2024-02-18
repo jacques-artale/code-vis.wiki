@@ -16,7 +16,7 @@ constructor(parsedCode, updateCallback) {
 #### Parameters:
 |Parameter|Description|
 |-----|-----|
-|`parsedCode`|An Abstract Syntax Tree (AST) built with Esprima. (See ASTBuilder)|
+|`parsedCode`|An Abstract Syntax Tree (AST) built with Esprima. (See [ASTBuilder](/jacques-artale/code-vis/wiki/ASTBuilder))|
 |`updateCallback`|A callback function which the interpreter will call with information about the execution|
 
 #### Callback Command Details
@@ -56,7 +56,7 @@ Calling this function will reset the interpreter to its initial state after call
 #### Parameters:
 |Parameter|Description|
 |-----|-----|
-|`parsedCode`|An Abstract Syntax Tree (AST) built with Esprima. (See ASTBuilder)|
+|`parsedCode`|An Abstract Syntax Tree (AST) built with Esprima. (See [ASTBuilder](/jacques-artale/code-vis/wiki/ASTBuilder))|
 
 Calling this function will reset the interpreter to its initial state after calling the constructor as well as replacing the AST in the interpreter with `parsedCode`.
 
