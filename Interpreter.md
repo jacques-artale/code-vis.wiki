@@ -151,7 +151,7 @@ When we need the result of an expression we first need to interpret the expressi
 > [!IMPORTANT]
 The return value being pushed to `returnValues` should include a property `value`.
 
-Example of return value:
+Example of returning a value:
 ```
 // interpret binary expression
 ...
