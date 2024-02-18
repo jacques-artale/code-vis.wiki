@@ -3,7 +3,7 @@
 Welcome to the Code-Vis Wiki, your go-to resource for everything about the project. Code-Vis is an interactive JavaScript Code Visualizer designed to aid developers in understanding JavaScript code execution through visualization. By interpreting JavaScript code, it can visually represent the code's behavior step by step.
 
 ### Live Demo
-Experience Code-Vis in action at our live demo: https://www.code-vis.io/.
+Experience Code-Vis in action at the live demo: https://www.code-vis.io/.
 
 ### Prerequisites
 Before diving into Code-Vis, ensure you have:
