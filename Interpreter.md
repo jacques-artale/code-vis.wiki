@@ -170,6 +170,7 @@ case 'end':
 ```
 
 ## Example Usage:
+### Printing 'Hello World'
 ```
 import { Interpreter } from './modules/Interpreter.js';
 import { buildAst } from './modules/ASTBuilder.js';
