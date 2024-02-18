@@ -63,7 +63,7 @@ npm run test
 ```
 
 ## Contributing
-Contributions are welcome! Whether it's through submitting bugs, writing documentation, or proposing new features, your help is appreciated in making Code-Vis a powerful tool for developers.
+Contributions are welcome! Whether it's through submitting bugs, writing documentation, or proposing new features, your help is appreciated in making Code-Vis a powerful tool for developers. Just fork the repository and create a pull request.
 
 ## Support
 Encountered a problem? Submit an issue on the GitHub repository!
