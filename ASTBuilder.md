@@ -1,6 +1,7 @@
 # ASTBuilder Module
 The ASTBuilder module exports functions which can be used to parse JavaScript and build an [Abstract Syntax Tree](https://en.wikipedia.org/wiki/Abstract_syntax_tree) using [Esprima](https://esprima.org/index.html).
 ## buildAst()
+This function can be called to create an Abstract Syntax Tree from given JavaScript code.
 #### Parameters:
 |Parameter|Description|
 |-----|-----|
@@ -80,3 +81,19 @@ console.log(jsonAST);
     "nodeId": 0
 }
 ```
+
+## getNodeLocation()
+This function can be used to find the corresponding location of a node in the original code for the AST.
+>[!IMPORTANT]
+> The AST provided must have been created with `useLoc = true`
+#### Parameters:
+|Parameter|Description|
+|-----|-----|
+|`root`|An AST to traverse.|
+|`nodeId`|The id for the node we are searching for.|
+#### Returns:
+If the node was found in the tree an array with the location will be returned, such as:
+```
+[start.line, start.column, end.line, end.column]
+```
+If the node was not found in the tree an empty array will be returned.
